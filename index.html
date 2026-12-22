@@ -1,587 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WIA32 Embedded PLC Platform — From Screen to Bare Metal</title>
-    <style>
-        :root {
-            --bg-primary: #0d1117;
-            --bg-secondary: #161b22;
-            --bg-tertiary: #21262d;
-            --border-color: #30363d;
-            --text-primary: #e6edf3;
-            --text-secondary: #8b949e;
-            --accent-blue: #58a6ff;
-            --accent-green: #3fb950;
-            --accent-orange: #d29922;
-            --accent-purple: #bc8cff;
-            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WIA32 Embedded PLC Platform — Zero-Royalty Screen-to-Silicon PLC Stack</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-card: #131a2a;
+      --bg-card-hover: #182236;
+      --border-color: #23304a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-green: #10b981;
+      --accent-purple: #a855f7;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-        }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        a {
-            color: var(--accent-blue);
-            text-decoration: none;
-        }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-        a:hover {
-            text-decoration: underline;
-        }
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 60px;
+      border-bottom: 1px solid var(--border-color);
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+    }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-green);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
 
-        header {
-            background-color: rgba(13, 17, 23, 0.85);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      max-width: 900px;
+    }
 
-        .nav-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 64px;
-        }
+    .hero h1 span {
+      color: var(--accent-blue);
+    }
 
-        .logo {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--text-primary);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 820px;
+      margin-bottom: 36px;
+    }
 
-        .logo span {
-            color: var(--accent-blue);
-        }
+    .hero-subtitle strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 24px;
-        }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
 
-        nav a {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
 
-        nav a:hover {
-            color: var(--text-primary);
-            text-decoration: none;
-        }
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #0b0f19;
+    }
 
-        .hero {
-            padding: 80px 0 60px;
-            border-bottom: 1px solid var(--border-color);
-            background: radial-gradient(circle at top right, rgba(88, 166, 255, 0.08), transparent 45%);
-        }
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
 
-        .badge {
-            display: inline-block;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            padding: 4px 12px;
-            border-radius: 20px;
-            background-color: rgba(88, 166, 255, 0.15);
-            color: var(--accent-blue);
-            border: 1px solid rgba(88, 166, 255, 0.3);
-            margin-bottom: 20px;
-        }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
 
-        .hero h1 {
-            font-size: 3rem;
-            line-height: 1.15;
-            margin-bottom: 20px;
-            letter-spacing: -0.02em;
-        }
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+      background: var(--bg-card-hover);
+    }
 
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            max-width: 800px;
-            margin-bottom: 32px;
-        }
+    /* Sections */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
 
-        .hero-metrics {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-top: 40px;
-        }
+    .section-header {
+      margin-bottom: 36px;
+    }
 
-        .metric-card {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 16px 20px;
-        }
+    .section-header h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
 
-        .metric-val {
-            font-family: var(--font-mono);
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--accent-green);
-        }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 780px;
+    }
 
-        .metric-label {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            margin-top: 4px;
-        }
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
 
-        section {
-            padding: 64px 0;
-            border-bottom: 1px solid var(--border-color);
-        }
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
 
-        h2 {
-            font-size: 2rem;
-            margin-bottom: 12px;
-            letter-spacing: -0.01em;
-        }
+    .feature-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px 24px;
+      transition: border-color 0.2s ease;
+    }
 
-        .section-desc {
-            color: var(--text-secondary);
-            font-size: 1.05rem;
-            max-width: 780px;
-            margin-bottom: 40px;
-        }
+    .feature-item:hover {
+      border-color: #38bdf866;
+    }
 
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 24px;
-        }
+    .feature-item strong {
+      color: var(--text-main);
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
 
-        .card {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-        }
+    .feature-item span {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
 
-        .card-num {
-            font-family: var(--font-mono);
-            color: var(--accent-blue);
-            font-size: 0.9rem;
-            margin-bottom: 8px;
-        }
+    .feature-item.highlight {
+      border-left: 3px solid var(--accent-green);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.06) 0%, var(--bg-card) 100%);
+    }
 
-        .card h3 {
-            font-size: 1.35rem;
-            margin-bottom: 14px;
-        }
+    /* Scale Banner */
+    .scale-box {
+      background: linear-gradient(135deg, #131a2a 0%, #1c152e 100%);
+      border: 1px solid #3b2d5e;
+      border-radius: 14px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
 
-        .card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 16px;
-        }
+    @media (max-width: 820px) {
+      .scale-box {
+        grid-template-columns: 1fr;
+      }
+    }
 
-        .card ul {
-            margin-left: 18px;
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-        }
+    .scale-box h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+      color: #f8fafc;
+    }
 
-        .card li {
-            margin-bottom: 8px;
-        }
+    .scale-box p {
+      color: #cbd5e1;
+      font-size: 15.5px;
+    }
 
-        .comparison-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 24px;
-            margin-bottom: 32px;
-        }
-
-        .mode-box {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 24px;
-        }
-
-        .mode-box.turbo {
-            border-top: 3px solid var(--accent-green);
-        }
-
-        .mode-box.rtos {
-            border-top: 3px solid var(--accent-orange);
-        }
-
-        .mode-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .mode-tag {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            padding: 3px 8px;
-            border-radius: 4px;
-            background-color: var(--bg-tertiary);
-        }
-
-        .mode-box ul {
-            margin-left: 18px;
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-            margin-top: 12px;
-        }
-
-        .mode-box li {
-            margin-bottom: 6px;
-        }
-
-        .table-wrap {
-            overflow-x: auto;
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            margin-bottom: 24px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.92rem;
-            text-align: left;
-        }
-
-        th, td {
-            padding: 14px 18px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        th {
-            background-color: var(--bg-tertiary);
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        td {
-            font-family: var(--font-mono);
-            color: var(--text-secondary);
-        }
-
-        td:first-child {
-            font-family: var(--font-sans);
-            color: var(--text-primary);
-            font-weight: 500;
-        }
-
-        .highlight-good {
-            color: var(--accent-green);
-            font-weight: 600;
-        }
-
-        .diagram-box {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            color: var(--accent-blue);
-            overflow-x: auto;
-            margin: 24px 0;
-        }
-
-        footer {
-            padding: 40px 0;
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            nav ul { display: none; }
-        }
-    </style>
+    .svg-wrapper {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: #090d16;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-    <div class="container nav-inner">
-        <div class="logo">WIA32 <span>// Embedded PLC Platform</span></div>
-        <nav>
-            <ul>
-                <li><a href="#ecosystem">Ecosystem</a></li>
-                <li><a href="#ide">IDE</a></li>
-                <li><a href="#hybrid">Hybrid Scheduler</a></li>
-                <li><a href="#benchmarks">Stress Test</a></li>
-            </ul>
-        </nav>
-    </div>
-</header>
-
-<section class="hero">
+  <!-- 1. HERO SECTION -->
+  <header class="hero">
     <div class="container">
-        <div class="badge">Autonomous Development Stack "From Screen to Bare Metal"</div>
-        <h1>WIA32 Embedded PLC Platform</h1>
-        <p>
-            A completely autonomous end-to-end design and development ecosystem for industrial controllers targeting MCUs and FPGAs.
-            It unifies an IEC 61131-3 graphical environment (Ladder/FBD), an independent LLVM-free compiler, and an ultra-compact real-time virtual machine.
-        </p>
+      <div class="badge">● Zero-Royalty · Screen-to-Silicon PLC Stack</div>
+      <h1>Maximize your profit margins on every controller with a <span>zero-royalty</span>, end-to-end "screen-to-silicon" PLC stack</h1>
+      <p class="hero-subtitle">
+        WIA32 replaces heavy, licensed third-party runtimes with a single, self-contained ecosystem. Design, compile, and run IEC 61131-3 applications on entry-level microcontrollers using just <strong>17 KB of Flash and 5 KB of RAM</strong>.
+      </p>
 
-        <div class="hero-metrics">
-            <div class="metric-card">
-                <div class="metric-val">17 KB</div>
-                <div class="metric-label">Flash footprint for WIA32 Runtime on MCU</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-val">5 KB RAM</div>
-                <div class="metric-label">Memory usage (or ~3,000 LUTs on FPGA)</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-val">O(n)</div>
-                <div class="metric-label">Single-pass Ladder layout engine</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-val">0 ms</div>
-                <div class="metric-label">Restart downtime on RTOS ↔ Turbo switch</div>
-            </div>
-        </div>
+      <div class="cta-group">
+        <a href="#evaluate" class="btn btn-primary">Evaluate on STM32G030F6P6</a>
+        <a href="#oem-adaptation" class="btn btn-secondary">OEM Adaptation &amp; FPGA</a>
+      </div>
+
+      <!-- SVG Placeholder 1: Screen-to-Silicon Architecture -->
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 880 200" width="100%" xmlns="http://w3.org" style="display:block; font-family:monospace;">
+          <defs>
+            <pattern id="heroGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#162033" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="880" height="200" fill="url(#heroGrid)" />
+
+          <!-- IDE -->
+          <rect x="35" y="40" width="220" height="120" rx="8" fill="#131a2a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="145" y="78" fill="#38bdf8" font-size="15" font-weight="bold" text-anchor="middle">3o|||sheet IDE</text>
+          <text x="145" y="102" fill="#94a3b8" font-size="12" text-anchor="middle">Ladder / FBD + Live HMI</text>
+          <text x="145" y="132" fill="#475569" font-size="11" text-anchor="middle">[Place IDE Screenshot]</text>
+
+          <path d="M 260 100 L 320 100" stroke="#38bdf8" stroke-width="2"/>
+          <polygon points="320,95 330,100 320,105" fill="#38bdf8"/>
+          <text x="295" y="90" fill="#64748b" font-size="11" text-anchor="middle">.xml</text>
+
+          <!-- Compiler -->
+          <rect x="335" y="40" width="210" height="120" rx="8" fill="#131a2a" stroke="#a855f7" stroke-width="2"/>
+          <text x="440" y="78" fill="#c084fc" font-size="15" font-weight="bold" text-anchor="middle">WIA32 Compiler</text>
+          <text x="440" y="102" fill="#94a3b8" font-size="12" text-anchor="middle">No LLVM · OpenJDK</text>
+          <text x="440" y="132" fill="#64748b" font-size="11" text-anchor="middle">Unified Bytecode</text>
+
+          <path d="M 550 100 L 610 100" stroke="#10b981" stroke-width="2"/>
+          <polygon points="610,95 620,100 610,105" fill="#10b981"/>
+          <text x="585" y="90" fill="#64748b" font-size="11" text-anchor="middle">.bin</text>
+
+          <!-- Targets -->
+          <rect x="625" y="25" width="220" height="42" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+          <text x="735" y="51" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">MCU (17 KB Flash / 5 KB RAM)</text>
+
+          <rect x="625" y="79" width="220" height="42" rx="6" fill="#131a2a" stroke="#475569" stroke-width="1.5"/>
+          <text x="735" y="105" fill="#cbd5e1" font-size="12" text-anchor="middle">Desktop SoftPLC (Win/Linux)</text>
+
+          <rect x="625" y="133" width="220" height="42" rx="6" fill="#2e1065" stroke="#a855f7" stroke-width="1.5"/>
+          <text x="735" y="159" fill="#e9d5ff" font-size="12" font-weight="bold" text-anchor="middle">FPGA IP Cores (~3,000 LUT)</text>
+        </svg>
+      </div>
     </div>
-</section>
+  </header>
 
-<section id="ecosystem">
+  <!-- 2. EVALUATE ON STM32G030F6P6 -->
+  <section id="evaluate" class="section">
     <div class="container">
-        <h2>Three Interconnected Platform Components</h2>
-        <p class="section-desc">
-            The platform eliminates the need for heavy third-party engines, proprietary operating systems, or external compiler toolchains in industrial automation.
-        </p>
+      <div class="section-header">
+        <h2>Evaluate WIA32 on an entry-level STM32G030F6P6 microcontroller</h2>
+        <p>Turn a low-cost chip into a full-featured industrial PLC with an out-of-the-box industrial toolset:</p>
+      </div>
 
-        <div class="grid-3">
-            <div class="card">
-                <div class="card-num">01 / GRAPHICAL ENVIRONMENT</div>
-                <h3>3o|||sheet IDE</h3>
-                <p>Cross-platform IEC application development environment (FBD / Ladder) powered by an adaptive graphics engine.</p>
-                <ul>
-                    <li>Arbitrarily sized function blocks with automatic LD-rung layout reflow.</li>
-                    <li>Seamless conversion of Ladder diagrams into HMI screens with automatic variable binding.</li>
-                    <li>Full online monitoring and hot code swapping on the fly without PLC reboot.</li>
-                    <li>Open XML configuration for blocks, scheduler properties, and target hardware.</li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <div class="card-num">02 / TOOLCHAIN</div>
-                <h3>WIA32 Compiler</h3>
-                <p>Proprietary standalone compiler running on OpenJDK, purpose-built for IEC language execution.</p>
-                <ul>
-                    <li>Original algorithms for address resolution, branching, and stack management without LLVM.</li>
-                    <li>Direct Ladder-to-bytecode translation (100% accuracy without 2D-graph conversion errors).</li>
-                    <li>Virtual-level preemptive multitasking decoupled from underlying hardware.</li>
-                    <li>Full support for multidimensional arrays and complex data structures.</li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <div class="card-num">03 / TARGET EXECUTION</div>
-                <h3>WIA32 Runtime</h3>
-                <p>Lightweight register-based virtual machine optimized for low-cost microcontrollers and FPGAs.</p>
-                <ul>
-                    <li>Ultra-low hardware threshold: runs on entry-level MCUs like STM32G030F6P6.</li>
-                    <li>Extensible instruction set: add custom hardware instructions without modifying the compiler.</li>
-                    <li>Integrated adaptive scheduler supporting dynamic runtime mode switching.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="ide">
-    <div class="container">
-        <h2>3o|||sheet IDE — Architecture &amp; Formal Verification</h2>
-        <p class="section-desc">
-            The single-pass ladder diagram layout algorithm (Lane Model) is formally verified in <strong>Lean 4</strong> and implemented in the Java IDE core. Elements and bytecode are defined using a transparent XML format.
-        </p>
-
-        <div class="grid-3">
-            <div class="card">
-                <div class="card-num">FORMAL PROOF</div>
-                <h3>Lean 4 Verified Layout</h3>
-                <p>Mathematical proof of the Y-tiling invariant and non-overlapping branches at any nesting depth.</p>
-                <ul>
-                    <li>Single-pass O(n) algorithm with O(1) per instruction.</li>
-                    <li>No floating frame ordinates, no compensating shifts.</li>
-                    <li>One uniform rule for all nesting depths and lanes.</li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <div class="card-num">OPEN FORMAT</div>
-                <h3>Transparent XML Definitions</h3>
-                <p>Function blocks, graphics, typedefs, and VM instructions are described in human-readable XML.</p>
-                <ul>
-                    <li>Create custom blocks and libraries without touching the compiler.</li>
-                    <li>Configure scheduler properties, factory blocks, and target hardware.</li>
-                    <li>HMI elements share the same XML configuration model.</li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <div class="card-num">VISUAL ENGINE</div>
-                <h3>Adaptive Graphics Core</h3>
-                <p>Draw function blocks of any size and embed them into complex LD rungs with automatic visual reflow.</p>
-                <ul>
-                    <li>Live animation of function blocks during online monitoring.</li>
-                    <li>Hot code replacement on the fly without controller restart.</li>
-                    <li>Direct screen-to-program-line rendering eliminates 2D graph conversion errors.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="hybrid">
-    <div class="container">
-        <h2>Adaptive Hybrid Execution Model</h2>
-        <p class="section-desc">
-            Conventional industrial controllers lock in a single execution paradigm at compile time. WIA32 elevates the scheduling strategy to a controllable runtime parameter, switching dynamically between cyclic PLC scan and preemptive RTOS without firmware updates or controller restarts.
-        </p>
-
-        <div class="comparison-grid">
-            <div class="mode-box turbo">
-                <div class="mode-header">
-                    <h3>Sequential Turbo Mode</h3>
-                    <span class="mode-tag" style="color: var(--accent-green);">typeRuntime = 0</span>
-                </div>
-                <p style="color: var(--text-secondary); font-size: 0.95rem;">
-                    Deterministic cyclic execution with direct jump handoffs.
-                </p>
-                <ul>
-                    <li>Zero context-switching overhead.</li>
-                    <li>Maximum computational throughput and deterministic scan timing.</li>
-                    <li>Ideal for steady-state production, idle motion phases, and energy-aware operation.</li>
-                </ul>
-            </div>
-
-            <div class="mode-box rtos">
-                <div class="mode-header">
-                    <h3>Preemptive RTOS Mode</h3>
-                    <span class="mode-tag" style="color: var(--accent-orange);">typeRuntime = 1</span>
-                </div>
-                <p style="color: var(--text-secondary); font-size: 0.95rem;">
-                    Priority-based multitasking with independent task stacks and timer-driven time slicing.
-                </p>
-                <ul>
-                    <li>Bounded response latency for asynchronous, safety-critical events.</li>
-                    <li>Runtime stack integrity checks and priority invariant verification.</li>
-                    <li>Ideal for emergency shutdowns, machine startup, and intensive Modbus diagnostics.</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="diagram-box">
-<pre style="padding: 0; color: var(--accent-blue);">[Normal Operation] ──► (Sequential Turbo Mode) ──► [Process Condition: Emergency / Startup / Modbus]
-        ▲                                                                   │
-        └─── [Sequential Turbo Mode] ◄── [Process Stabilized] ◄── (Preemptive RTOS Mode) ◄──┘
-
-* Mode transitions are initiated dynamically by application logic or Modbus commands without halting the PLC.</pre>
-        </div>
-    </div>
-</section>
-
-<section id="benchmarks">
-    <div class="container">
-        <h2>Multi-Day Stress Test Results (STM32G030F6P6)</h2>
-        <p class="section-desc">
-            Validated on an <strong>STM32G030F6P6</strong> microcontroller (8 KB RAM / 32 KB Flash, binary image ≤ 8,160 bytes) running 6 concurrent tasks with live mode switching over Modbus RTU.
-        </p>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Metric (5,000 ms measurement window)</th>
-                        <th>Preemptive RTOS Mode</th>
-                        <th>Sequential Turbo Mode</th>
-                        <th>Switching Impact</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Useful Payload</td>
-                        <td>393 – 395 ‰</td>
-                        <td class="highlight-good">775 ‰</td>
-                        <td><strong>~1.96x</strong> throughput increase</td>
-                    </tr>
-                    <tr>
-                        <td>Context Switches / Saves</td>
-                        <td>sw = 3,280–3,318</td>
-                        <td class="highlight-good">sw = 0 / save = 0</td>
-                        <td>Complete elimination of scheduler overhead</td>
-                    </tr>
-                    <tr>
-                        <td>Full Scan Duration</td>
-                        <td>Asynchronous 2 ms preemptive slicing</td>
-                        <td class="highlight-good">10 ms (550 full scans per 5 s window)</td>
-                        <td>Strict PLC scan-cycle determinism</td>
-                    </tr>
-                    <tr>
-                        <td>Max Start Latency</td>
-                        <td>3 ms / 2–3 ms (4 ms limit)</td>
-                        <td class="highlight-good">3 ms / 3 ms</td>
-                        <td>Meets hard real-time constraints</td>
-                    </tr>
-                    <tr>
-                        <td>RTOS → Turbo Drain Time</td>
-                        <td>—</td>
-                        <td class="highlight-good">6 ms (graceful task completion)</td>
-                        <td>Safe state transition without task loss</td>
-                    </tr>
-                    <tr>
-                        <td>Faults / Deadline Misses</td>
-                        <td>miss=0/0, over=0/0, viol=0, neg=0</td>
-                        <td class="highlight-good">miss=0/0, over=0/0, viol=0, neg=0</td>
-                        <td>100% stack and data integrity</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <div class="container">
-        <p>WIA32 Embedded PLC Platform • 3o|||sheet IDE • WIA32 Compiler &amp; Runtime</p>
-        <p style="margin-top: 6px; font-size: 0.8rem;">Hosted on GitHub Pages</p>
-    </div>
-</footer>
-
-</body>
-</html>
+      <div class="grid-2" style="align-items: start;">
+        <ul class="feature-list">
+          <li class="feature-item">
+            <strong>Live Online Monitoring &amp; Debugging</strong>
+            <span>Inspect variables and circuit states in real time without halting controller execution.</span>
+          </li>
+          <li class="feature-item">
+            <strong>Built-in Modbus Master / Slave</strong>
+            <span>Communicate with field devices and SCADA over RTU with zero external protocol stacks.</span>
+          </li>
+          <li class="feature-item">
+            <strong>Real-Time Clock (RTC) Function Blocks</strong>
+            <span>Flexibly schedule weekly routines and trigger automated events by the hour.</span>
+          </li>
+          <li class="feature-item">
+            <strong>12 KB of User Program Memory</strong>
