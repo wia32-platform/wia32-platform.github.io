@@ -216,63 +216,6 @@
             margin-bottom: 8px;
         }
 
-        .tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .tab-btn.active {
-            background-color: var(--bg-tertiary);
-            color: var(--text-primary);
-            border-color: var(--accent-blue);
-        }
-
-        .code-panel {
-            display: none;
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .code-panel.active {
-            display: block;
-        }
-
-        .code-header {
-            background-color: var(--bg-tertiary);
-            padding: 10px 16px;
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-        }
-
-        pre {
-            padding: 18px;
-            overflow-x: auto;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            line-height: 1.5;
-            color: #c9d1d9;
-        }
-
         .comparison-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -396,9 +339,9 @@
         <nav>
             <ul>
                 <li><a href="#ecosystem">Ecosystem</a></li>
-                <li><a href="#ide">3o|||sheet IDE</a></li>
+                <li><a href="#ide">IDE</a></li>
                 <li><a href="#hybrid">Hybrid Scheduler</a></li>
-                <li><a href="#benchmarks">STM32 Stress Test</a></li>
+                <li><a href="#benchmarks">Stress Test</a></li>
             </ul>
         </nav>
     </div>
@@ -462,7 +405,7 @@
                     <li>Original algorithms for address resolution, branching, and stack management without LLVM.</li>
                     <li>Direct Ladder-to-bytecode translation (100% accuracy without 2D-graph conversion errors).</li>
                     <li>Virtual-level preemptive multitasking decoupled from underlying hardware.</li>
-                    <li>Full support for multidimensional arrays and complex data structures (<code>typedef</code>).</li>
+                    <li>Full support for multidimensional arrays and complex data structures.</li>
                 </ul>
             </div>
 
@@ -472,7 +415,7 @@
                 <p>Lightweight register-based virtual machine optimized for low-cost microcontrollers and FPGAs.</p>
                 <ul>
                     <li>Ultra-low hardware threshold: runs on entry-level MCUs like STM32G030F6P6.</li>
-                    <li>Extensible instruction set (<code>EXTFN</code>): add custom hardware instructions without modifying the compiler.</li>
+                    <li>Extensible instruction set: add custom hardware instructions without modifying the compiler.</li>
                     <li>Integrated adaptive scheduler supporting dynamic runtime mode switching.</li>
                 </ul>
             </div>
@@ -482,119 +425,44 @@
 
 <section id="ide">
     <div class="container">
-        <h2>3o|||sheet IDE Architecture &amp; Formal Verification</h2>
+        <h2>3o|||sheet IDE — Architecture &amp; Formal Verification</h2>
         <p class="section-desc">
             The single-pass ladder diagram layout algorithm (Lane Model) is formally verified in <strong>Lean 4</strong> and implemented in the Java IDE core. Elements and bytecode are defined using a transparent XML format.
         </p>
 
-        <div class="tabs">
-            <button class="tab-btn active" onclick="openTab(event, 'tab-xml')">Block XML Definition (TON)</button>
-            <button class="tab-btn" onclick="openTab(event, 'tab-lean')">Lean 4 Specification</button>
-            <button class="tab-btn" onclick="openTab(event, 'tab-java')">Layout Engine (Java)</button>
-        </div>
-
-        <div id="tab-xml" class="code-panel active">
-            <div class="code-header">
-                <span>TON.xml — Graphics, typedefs, and VM instructions for On-Delay Timer</span>
-                <span>XML / WIA32 ASM</span>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-num">FORMAL PROOF</div>
+                <h3>Lean 4 Verified Layout</h3>
+                <p>Mathematical proof of the Y-tiling invariant and non-overlapping branches at any nesting depth.</p>
+                <ul>
+                    <li>Single-pass O(n) algorithm with O(1) per instruction.</li>
+                    <li>No floating frame ordinates, no compensating shifts.</li>
+                    <li>One uniform rule for all nesting depths and lanes.</li>
+                </ul>
             </div>
-            <pre>&lt;LD_Unit Name="TON" Group="Timer" Width="120" Height="100" Call="TON"&gt;
-  &lt;InParameter&gt;
-    &lt;p&gt;Timer:&lt;/p&gt;
-    &lt;p&gt;Preset:&lt;/p&gt;
-  &lt;/InParameter&gt;
-  &lt;types&gt;TON typedef {
-    En: byte; Start: dword; Period: dword; CV: dword; Dn: byte;
-  }&lt;/types&gt;
-  &lt;lists&gt;
-    &lt;Item Type="RECT" color="#fafa80" Style="box"&gt;
-      &lt;xy x="2" y="20" /&gt;&lt;dimension width="117" height="81" /&gt;
-    &lt;/Item&gt;
-    &lt;Item Type="TEXT" color="#606060"&gt;&lt;Tag&gt;IN&lt;/Tag&gt;&lt;xy x="5" y="40" /&gt;&lt;/Item&gt;
-    &lt;Item Type="TEXT" color="#606060"&gt;&lt;Tag&gt;Q&lt;/Tag&gt;&lt;xy x="105" y="40" /&gt;&lt;/Item&gt;
-  &lt;/lists&gt;
-  &lt;code&gt;&lt;Line&gt;
-    SDBI R0 this.En;        JTRUE R0 4;
-    SDBI R0 this.Dn;        SDRI R0 this.Start;      JMPI 17;
-    LDRI R2 this.Start;     JTRUE R2 4;
-    LDRI R3 system.AddrTime; LDPHY R3 R3;            SDRI R3 this.Start;
-    MOVI R1 argument1;      SDRI R1 this.Period;
-    LDRI R2 this.Start;     LDRI R3 system.AddrTime; LDPHY R3 R3;
-    SUB R3 R3 R2;           SDRI R3 this.CV;
-    MOVI R0 0;              JGEQ R1 R3 3;
-    MOVI R0 1;              SDBI R0 this.Dn;
-  &lt;/Line&gt;&lt;/code&gt;
-&lt;/LD_Unit&gt;</pre>
-        </div>
 
-        <div id="tab-lean" class="code-panel">
-            <div class="code-header">
-                <span>LaneModel.lean — Formal proof of Y-tiling invariant and non-overlapping branches</span>
-                <span>Lean 4</span>
+            <div class="card">
+                <div class="card-num">OPEN FORMAT</div>
+                <h3>Transparent XML Definitions</h3>
+                <p>Function blocks, graphics, typedefs, and VM instructions are described in human-readable XML.</p>
+                <ul>
+                    <li>Create custom blocks and libraries without touching the compiler.</li>
+                    <li>Configure scheduler properties, factory blocks, and target hardware.</li>
+                    <li>HMI elements share the same XML configuration model.</li>
+                </ul>
             </div>
-            <pre>namespace LD
 
-def TAU : Nat := 40
-def W_BND : Nat := 20
-def ROW_MIN : Nat := 70
-
-structure Lane where
-  y : Nat
-  H : Nat := ROW_MIN
-  deriving Repr, DecidableEq
-
-/-- Y-tiling invariant: parallel branches do not overlap (stored newest first) -/
-def ValidLanes : List Lane → Prop
-  | [] => True
-  | [_] => True
-  | a :: b :: rest => a.y = b.y + b.H ∧ ValidLanes (b :: rest)
-
-def addLane (lanes : List Lane) : List Lane :=
-  match lanes with
-  | [] => []
-  | p :: _ => { y := p.y + p.H, H := ROW_MIN } :: lanes
-
-theorem valid_addLane (lanes : List Lane) (hv : ValidLanes lanes) :
-    ValidLanes (addLane lanes) := by
-  cases lanes with
-  | nil => simp [addLane, ValidLanes]
-  | cons p rest =>
-    change (p.y + p.H = p.y + p.H) ∧ ValidLanes (p :: rest)
-    exact ⟨rfl, hv⟩</pre>
-        </div>
-
-        <div id="tab-java" class="code-panel">
-            <div class="code-header">
-                <span>LD_Graphics_Instruction.java — Single-pass branch layout (BST / NXB / BND)</span>
-                <span>Java</span>
+            <div class="card">
+                <div class="card-num">VISUAL ENGINE</div>
+                <h3>Adaptive Graphics Core</h3>
+                <p>Draw function blocks of any size and embed them into complex LD rungs with automatic visual reflow.</p>
+                <ul>
+                    <li>Live animation of function blocks during online monitoring.</li>
+                    <li>Hot code replacement on the fly without controller restart.</li>
+                    <li>Direct screen-to-program-line rendering eliminates 2D graph conversion errors.</li>
+                </ul>
             </div>
-            <pre>public void NXB(FBD item) {
-    Frame f = bst.peek();
-    Lane p = f.top();
-    x = f.ox;
-    y = p.y + p.H;
-    item.x = x; item.y = y;
-    x += item.getWidth();
-    f.X = Math.max(f.X, x);
-    f.lanes.push(new Lane(item, y));
-    Ymax = Math.max(Ymax, y + ROW_MIN);
-}
-
-public void BND(FBD item) {
-    item.setWidth(W_BND);
-    Frame f = bst.pop();
-    x = f.X; y = f.oy;
-    int R = item.x + item.getWidth();
-    // Propagate nested block height to its host lane in O(1)
-    if (!bst.empty()) {
-        Frame g = bst.peek();
-        Lane host = g.top();
-        host.H = Math.max(host.H, f.height());
-        host.last = item;
-        g.X = Math.max(g.X, x);
-    }
-    lastfbd = item;
-}</pre>
         </div>
     </div>
 </section>
@@ -613,10 +481,10 @@ public void BND(FBD item) {
                     <span class="mode-tag" style="color: var(--accent-green);">typeRuntime = 0</span>
                 </div>
                 <p style="color: var(--text-secondary); font-size: 0.95rem;">
-                    Deterministic cyclic execution (<code>Scan_IN → IO → H → M → L1 → L2 → Rep → Scan_OU</code>) with direct jump handoffs (<code>JMPI</code>).
+                    Deterministic cyclic execution with direct jump handoffs.
                 </p>
                 <ul>
-                    <li>Zero context-switching overhead (<code>sw=0</code>).</li>
+                    <li>Zero context-switching overhead.</li>
                     <li>Maximum computational throughput and deterministic scan timing.</li>
                     <li>Ideal for steady-state production, idle motion phases, and energy-aware operation.</li>
                 </ul>
@@ -628,11 +496,11 @@ public void BND(FBD item) {
                     <span class="mode-tag" style="color: var(--accent-orange);">typeRuntime = 1</span>
                 </div>
                 <p style="color: var(--text-secondary); font-size: 0.95rem;">
-                    Priority-based multitasking with independent task stacks and timer-driven time slicing (<code>R31 = 2 ms</code>).
+                    Priority-based multitasking with independent task stacks and timer-driven time slicing.
                 </p>
                 <ul>
                     <li>Bounded response latency for asynchronous, safety-critical events.</li>
-                    <li>Runtime stack integrity checks (Canary, SP/FP/PC) and priority invariant verification.</li>
+                    <li>Runtime stack integrity checks and priority invariant verification.</li>
                     <li>Ideal for emergency shutdowns, machine startup, and intensive Modbus diagnostics.</li>
                 </ul>
             </div>
@@ -652,7 +520,7 @@ public void BND(FBD item) {
     <div class="container">
         <h2>Multi-Day Stress Test Results (STM32G030F6P6)</h2>
         <p class="section-desc">
-            Validated on an <strong>STM32G030F6P6</strong> microcontroller (8 KB RAM / 32 KB Flash, binary image ≤ 8,160 bytes) running 6 concurrent tasks (<code>IO_Scan</code>, <code>TaskH</code>, <code>TaskM</code>, background <code>TaskL1/L2</code>, and telemetry <code>TaskRep</code>) with live mode switching over Modbus RTU.
+            Validated on an <strong>STM32G030F6P6</strong> microcontroller (8 KB RAM / 32 KB Flash, binary image ≤ 8,160 bytes) running 6 concurrent tasks with live mode switching over Modbus RTU.
         </p>
 
         <div class="table-wrap">
@@ -660,38 +528,38 @@ public void BND(FBD item) {
                 <thead>
                     <tr>
                         <th>Metric (5,000 ms measurement window)</th>
-                        <th>Preemptive RTOS Mode (mode=1)</th>
-                        <th>Sequential Turbo Mode (mode=0)</th>
+                        <th>Preemptive RTOS Mode</th>
+                        <th>Sequential Turbo Mode</th>
                         <th>Switching Impact</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Useful Payload (<code>load</code>)</td>
-                        <td>393 – 395 ‰ (6,408 – 6,483 units)</td>
-                        <td class="highlight-good">775 ‰ (12,650 units)</td>
+                        <td>Useful Payload</td>
+                        <td>393 – 395 ‰</td>
+                        <td class="highlight-good">775 ‰</td>
                         <td><strong>~1.96x</strong> throughput increase</td>
                     </tr>
                     <tr>
                         <td>Context Switches / Saves</td>
-                        <td>sw = 3,280–3,318 / save = 2,280–2,309</td>
+                        <td>sw = 3,280–3,318</td>
                         <td class="highlight-good">sw = 0 / save = 0</td>
                         <td>Complete elimination of scheduler overhead</td>
                     </tr>
                     <tr>
-                        <td>Full Scan Duration (<code>scan</code>)</td>
+                        <td>Full Scan Duration</td>
                         <td>Asynchronous 2 ms preemptive slicing</td>
                         <td class="highlight-good">10 ms (550 full scans per 5 s window)</td>
                         <td>Strict PLC scan-cycle determinism</td>
                     </tr>
                     <tr>
-                        <td>Max Start Latency (<code>lat H / M</code>)</td>
+                        <td>Max Start Latency</td>
                         <td>3 ms / 2–3 ms (4 ms limit)</td>
                         <td class="highlight-good">3 ms / 3 ms</td>
                         <td>Meets hard real-time constraints</td>
                     </tr>
                     <tr>
-                        <td>RTOS → Turbo Drain Time (<code>drain</code>)</td>
+                        <td>RTOS → Turbo Drain Time</td>
                         <td>—</td>
                         <td class="highlight-good">6 ms (graceful task completion)</td>
                         <td>Safe state transition without task loss</td>
@@ -705,30 +573,6 @@ public void BND(FBD item) {
                 </tbody>
             </table>
         </div>
-
-        <div class="code-panel active">
-            <div class="code-header">
-                <span>COM3 Telemetry Snippet (Live Modbus RTU Switching: RTOS → Turbo → RTOS)</span>
-                <span>UART Log</span>
-            </div>
-            <pre>RX[10:13:38.267][+5210ms]:
-#4 mode=1 dt=5040 load=394 units=6483 ok=1 sw=3316 save=2308
-IO n=1008 gap=7 run=1 | H n=504 gap=12 run=1 | M n=202 gap=27 run=12 | L1 n=935 | L2 n=1004
-lat H=3 M=3 miss=0/0 over=0/0 viol=0 neg=0 negctx=0 modes: toTurbo=0 toRtos=0 drain=0/0 unit=3069
-
-TX SET addr=0x6 n=2 data=00 00   &lt;-- Modbus command to switch into Turbo Mode
-RX ACK (SET)
-RX[10:13:48.292][+10024ms]:
-#5 mode=0 dt=5008 load=775 units=12650 ok=1 sw=0 save=0
-IO n=549 gap=10 run=1 | H n=550 gap=10 run=1 | M n=550 gap=10 run=8 | L1 n=550 | L2 n=550
-scan n=550 gap=10 run=10 | modes: toTurbo=1 toRtos=0 drain=6/6 unit=3069
-
-TX SET addr=0x6 n=2 data=00 01   &lt;-- Modbus command to switch back to Preemptive RTOS
-RX ACK (SET)
-RX[10:14:20.359][+6249ms]:
-#11 mode=1 dt=5015 load=393 units=6428 ok=1 sw=3288 save=2284
-modes: toTurbo=1 toRtos=1 drain=6/6 unit=3069</pre>
-        </div>
     </div>
 </section>
 
@@ -738,22 +582,6 @@ modes: toTurbo=1 toRtos=1 drain=6/6 unit=3069</pre>
         <p style="margin-top: 6px; font-size: 0.8rem;">Hosted on GitHub Pages</p>
     </div>
 </footer>
-
-<script>
-function openTab(evt, tabId) {
-    const panels = document.querySelectorAll('.code-panel');
-    panels.forEach(p => {
-        if (p.id && p.id.startsWith('tab-')) {
-            p.classList.remove('active');
-        }
-    });
-    const buttons = document.querySelectorAll('.tab-btn');
-    buttons.forEach(b => b.classList.remove('active'));
-
-    document.getElementById(tabId).classList.add('active');
-    evt.currentTarget.classList.add('active');
-}
-</script>
 
 </body>
 </html>
