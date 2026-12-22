@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WIA32 — Сквозной стек ПЛК «от экрана до железа»</title>
+  <title>WIA32 — End-to-End Zero-Royalty PLC Stack from Screen to Silicon</title>
   <style>
     :root {
       --primary: #1d4ed8;
@@ -331,130 +331,130 @@
 </head>
 <body>
 
-  <!-- Навигация -->
+  <!-- Navigation -->
   <header>
     <div class="container nav">
       <div class="logo">WIA32 <span>ZERO-ROYALTY PLC</span></div>
       <nav class="nav-links">
-        <a href="#scheduler">Планировщик</a>
-        <a href="#scalability">Масштабируемость</a>
-        <a href="#ecosystem">Библиотеки и ИИ</a>
+        <a href="#scheduler">Scheduler</a>
+        <a href="#scalability">Scalability</a>
+        <a href="#ecosystem">Libraries &amp; AI</a>
       </nav>
     </div>
   </header>
 
-  <!-- Главный экран (Страница 1) -->
+  <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <div class="badge">Бесплатный стек ПЛК для коммерческих разработок</div>
-      <h1>Максимизируйте прибыль с каждого контроллера с помощью бесплатного (zero-royalty) сквозного стека ПЛК «от экрана до железа»</h1>
+      <div class="badge">Free PLC Stack for Commercial Development</div>
+      <h1>Maximize Profit per Controller with a Free (Zero-Royalty) End-to-End PLC Stack from Screen to Silicon</h1>
       <p class="hero-subtitle">
-        WIA32 заменяет тяжелые платные рантаймы единой автономной экосистемой. Проектируйте, компилируйте и запускайте программы МЭК 61131-3 на микроконтроллерах начального уровня.
+        WIA32 replaces heavy, costly runtimes with a unified standalone ecosystem. Design, compile, and run IEC 61131-3 programs on entry-level microcontrollers.
       </p>
       <div class="hero-actions">
-        <a href="#scheduler" class="btn btn-primary">Узнать об архитектуре</a>
-        <a href="#ecosystem" class="btn btn-outline">XML и ИИ-миграция</a>
+        <a href="#scheduler" class="btn btn-primary">Explore Architecture</a>
+        <a href="#ecosystem" class="btn btn-outline">XML &amp; AI Migration</a>
       </div>
 
-      <!-- Слайд 1: MCU 20-TSSOP -->
+      <!-- Slide 1: MCU 20-TSSOP -->
       <div class="visual-box">
-        <img src="img/mcu-20tssop.png" alt="MCU 20-TSSOP 8 Kb RAM 32 Kb Flash — Online Debugging, Modbus, RTC, RTOS, 12 Kb User Program">
-        <p class="visual-caption">Полный функционал промышленного ПЛК на микроконтроллере с 8 КБ RAM и 32 КБ Flash</p>
+        <img src="mcu-20tssop.png" alt="MCU 20-TSSOP 8 Kb RAM 32 Kb Flash — Online Debugging, Modbus, RTC, RTOS, 12 Kb User Program">
+        <p class="visual-caption">Full industrial PLC functionality on a microcontroller with 8 Kb RAM and 32 Kb Flash</p>
       </div>
     </div>
   </section>
 
-  <!-- Гибридный планировщик (Страница 1 + Слайд 2) -->
+  <!-- Hybrid Scheduler Section -->
   <section id="scheduler" class="alt">
     <div class="container">
-      <h2>Первый в мире гибридный отказоустойчивый планировщик</h2>
+      <h2>The World's First Hybrid Fault-Tolerant Scheduler</h2>
       <div class="highlight-card">
         <p>
-          Используйте бесплатно в своих коммерческих разработках первый в мире гибридный отказоустойчивый планировщик, который способен «на лету» переходить из экономного линейного скана в режим вытесняющей RTOS при нештатных ситуациях и пиковых нагрузках — гарантируя выполнение критически важных задач, а затем плавно возвращаться обратно в линейный режим.
+          Use the world's first hybrid fault-tolerant scheduler free of charge in your commercial products. It seamlessly switches on the fly from a resource-saving linear scan to preemptive RTOS mode during abnormal conditions and peak loads — guaranteeing the execution of mission-critical tasks, then smoothly returning back to linear mode.
         </p>
       </div>
 
-      <!-- Слайд 2: Диаграмма работы планировщика -->
+      <!-- Slide 2: Scheduler Workflow Diagram -->
       <div class="visual-box">
-        <img src="img/rtos-scheduler.png" alt="1. Linear Scan -> Watchdog Timeout -> 2. RTOS Mode (Isolation & Recovery) -> Return to Turbo">
-        <p class="visual-caption">Автоматическая изоляция зависшей задачи в режиме RTOS и возврат в линейный цикл (Turbo)</p>
+        <img src="rtos-scheduler.png" alt="1. Linear Scan -> Watchdog Timeout -> 2. RTOS Mode (Isolation & Recovery) -> Return to Turbo">
+        <p class="visual-caption">Automatic isolation of a hung task in RTOS mode and seamless return to linear scan (Turbo)</p>
       </div>
     </div>
   </section>
 
-  <!-- Масштабируемость (Страница 2) -->
+  <!-- Cross-Platform Scalability Section -->
   <section id="scalability">
     <div class="container">
-      <h2>Масштабируйте без переписывания кода: от бюджетных MCU до промышленных FPGA</h2>
+      <h2>Scale Without Rewriting Code: From Budget MCUs to Industrial FPGAs</h2>
       <p class="lead-text">
-        Если вашему проекту потребуется больше вычислительной мощности, вы можете бесплатно портировать WIA32 на любой производительный микроконтроллер, а также запускать платформу как виртуальный контроллер (SoftPLC) на настольных операционных системах. Для высокоскоростных систем жесткого реального времени мы предлагаем коммерческие IP-ядра и контроллеры на базе FPGA, которые исполняют тот же самый байт-код WIA32 на аппаратном уровне.
+        When your project demands more computing power, you can port WIA32 free of charge to any high-performance microcontroller or run the platform as a virtual controller (SoftPLC) on desktop operating systems. For high-speed hard real-time applications, we offer commercial IP cores and FPGA-based controllers that execute the exact same WIA32 bytecode at the hardware level.
       </p>
 
-      <!-- Слайд 3: Масштабируемость -->
+      <!-- Slide 3: Cross-Platform Scalability -->
       <div class="visual-box">
-        <img src="img/scalability.png" alt="Cross-Platform Scalability: 20-TSSOP MCU, Multi-Pin Industrial MCU, PC CPU Windows/Linux, High-Speed FPGA">
-        <p class="visual-caption">Единый байт-код WIA32: от 8 КБ RAM до аппаратного исполнения на FPGA</p>
+        <img src="scalability.png" alt="Cross-Platform Scalability: 20-TSSOP MCU, Multi-Pin Industrial MCU, PC CPU Windows/Linux, High-Speed FPGA">
+        <p class="visual-caption">Unified WIA32 bytecode: from 8 Kb RAM MCUs to hardware-level execution on FPGA</p>
       </div>
     </div>
   </section>
 
-  <!-- Адаптация и ИИ-генерация библиотек (Страница 3) -->
+  <!-- Hardware Adaptation & AI Library Generation Section -->
   <section id="ecosystem" class="alt">
     <div class="container">
-      <h2>Максимально быстрая адаптация под ваше оборудование и ИИ-генерация библиотек</h2>
+      <h2>Rapid Hardware Adaptation &amp; AI-Powered Library Generation</h2>
       <p class="lead-text">
-        Платформа спроектирована так, чтобы производители железа могли создавать собственные отраслевые библиотеки без погружения в исходный код среды разработки или компилятора:
+        The platform is engineered so hardware manufacturers can build custom domain-specific libraries without diving into the source code of the IDE or compiler:
       </p>
 
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon">XML</div>
-          <h3>Единый декларативный формат (.xml)</h3>
+          <h3>Unified Declarative Format (.xml)</h3>
           <p>
-            Вся анатомия функционального блока — векторная графика, онлайн-анимация, пользовательские структуры данных (<code>typedef</code>) и низкоуровневый алгоритм выполнения — полностью описывается в открытом XML-файле.
+            The entire anatomy of a function block — vector graphics, live animation, custom data structures (<code>typedef</code>), and low-level execution algorithms — is completely defined in an open XML file.
           </p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">+</div>
-          <h3>Расширение без правки ядра</h3>
+          <h3>Core-Free Extensibility</h3>
           <p>
-            Добавляйте новые группы блоков, специфическую периферию или кастомные аппаратные инструкции, не меняя ни строчки нативного кода IDE и рантайма.
+            Add new function block groups, specialized peripherals, or custom hardware instructions without modifying a single line of native IDE or runtime code.
           </p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">SVG</div>
-          <h3>Встроенный векторный редактор</h3>
+          <h3>Built-In Vector Editor</h3>
           <p>
-            Рисуйте функциональные блоки произвольных размеров и настраивайте их анимацию для онлайн-отладки или холста HMI в единой среде.
+            Draw function blocks of arbitrary dimensions and configure their animations for online debugging or the HMI canvas within a single unified environment.
           </p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">HMI</div>
-          <h3>Мгновенная привязка HMI</h3>
+          <h3>Instant HMI Binding</h3>
           <p>
-            Кликом мышки изолируйте функциональные блоки или переменные, выделяя их из множества и перемещая на экран HMI в режиме реального времени без пересборки проекта.
+            With a single mouse click, isolate function blocks or variables from complex logic and drag them onto the HMI screen in real time without recompiling the project.
           </p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">AI</div>
-          <h3>Мгновенная миграция с помощью ИИ</h3>
+          <h3>Instant AI-Driven Migration</h3>
           <p>
-            Благодаря прозрачной текстовой структуре XML современные нейросети способны за считанные минуты сгенерировать визуальное оформление и портировать сотни готовых функциональных блоков из сторонних сред и языков МЭК на платформу WIA32.
+            Thanks to the transparent text-based XML structure, modern neural networks can generate visuals and port hundreds of existing function blocks from third-party IDEs and IEC languages to WIA32 in minutes.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Подвал -->
+  <!-- Footer -->
   <footer>
     <div class="container footer-inner">
       <div class="footer-brand">WIA32 PLC Ecosystem</div>
-      <div>Zero-Royalty IEC 61131-3 Runtime &amp; IDE — от 20-TSSOP MCU до FPGA</div>
+      <div>Zero-Royalty IEC 61131-3 Runtime &amp; IDE — From 20-TSSOP MCU to FPGA</div>
     </div>
   </footer>
 
