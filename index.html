@@ -237,7 +237,7 @@
       color: var(--dark);
     }
 
-    /* Grid for XML / AI Features */
+    /* Grid for XML / AI Features & Modular Hardware */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -338,6 +338,7 @@
       <nav class="nav-links">
         <a href="#scheduler">Scheduler</a>
         <a href="#scalability">Scalability</a>
+        <a href="#modular-panels">Operator Panels</a>
         <a href="#ecosystem">Libraries &amp; AI</a>
       </nav>
     </div>
@@ -398,8 +399,50 @@
     </div>
   </section>
 
+  <!-- Modular Operator Panels & Zero-Protocol Mapping Section -->
+  <section id="modular-panels" class="alt">
+    <div class="container">
+      <h2>Modular Operator Panels &amp; Zero-Protocol Mapping</h2>
+      <p class="lead-text">
+        Build custom programmable operator consoles and I/O racks on a single unified DIN-rail backbone. A hybrid bus combining 36–72 dedicated raw conductors with a digital discovery line enables instant plug-and-play docking of push-buttons, rotary dials, joysticks, and industrial I/O without protocol overhead.
+      </p>
+
+      <!-- Slide 4: Modular CPU + I/O + Operator Button Units -->
+      <div class="visual-box">
+        <img src="modular-panels.jpg" alt="All-in-One CPU Module with Industrial I/O Modules and Modular Operator Control & Button Units">
+        <p class="visual-caption">Unified DIN-rail architecture: snap-on I/O expansion and physical operator button units</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">01</div>
+          <h3>Discovery &amp; Interrogation</h3>
+          <p>
+            When an operator block or I/O module docks onto the rail, it sends its digital profile (button counts, rotary dials, analog joysticks) to the CPU over the digital plane.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">02</div>
+          <h3>Dynamic Commutation</h3>
+          <p>
+            The CPU allocates free lines from the 36–72 raw conductor pool, and the module's solid-state switching matrix maps physical controls directly onto the shared bus.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">03</div>
+          <h3>IDE Variable Synchronization</h3>
+          <p>
+            In the unified <code>3o|||sheet</code> IDE, physical and touchscreen controls bind directly to controller variables—eliminating manual addressing or packet decoding blocks.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Hardware Adaptation & AI Library Generation Section -->
-  <section id="ecosystem" class="alt">
+  <section id="ecosystem">
     <div class="container">
       <h2>Rapid Hardware Adaptation &amp; AI-Powered Library Generation</h2>
       <p class="lead-text">
